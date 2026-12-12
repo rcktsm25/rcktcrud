@@ -26,7 +26,7 @@
 {% block nav-global %}
   <div class="admin-account-controls">
   {% if has_permission %}{% include "miapp/includes/cuenta.html" with admin_header=True %}{% endif %}
-  <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"><i class="bi bi-moon" data-theme-icon aria-hidden="true"></i><span data-theme-label>Modo oscuro</span></button>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><i class="bi bi-moon-fill" data-theme-icon aria-hidden="true"></i></button>
   </div>
 {% endblock %}
 {% block nav-sidebar %}{% include "admin/rckt_sidebar.html" %}{% endblock %}

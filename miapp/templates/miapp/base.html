@@ -4,17 +4,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="{% static 'miapp/tema.js' %}"></script>
+  <script src="{% static 'miapp/tema.js' %}?v=2"></script>
   <meta name="theme-color" content="#111111">
   <link rel="icon" href="{% static 'miapp/favicon.svg' %}" type="image/svg+xml">
   <title>{% block titulo %}Panel{% endblock %} · RCKTCRUD</title>
   <link rel="stylesheet" href="{% static 'miapp/vendor/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'miapp/vendor/bootstrap-icons.min.css' %}">
-  <link rel="stylesheet" href="{% static 'miapp/estilos.css' %}?v=2">
-  <link rel="stylesheet" href="{% static 'miapp/temas.css' %}">
-  <link rel="stylesheet" href="{% static 'miapp/cuenta.css' %}?v=3">
-  <link rel="stylesheet" href="{% static 'miapp/botones.css' %}">
-  <script defer src="{% static 'miapp/cuenta.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'miapp/estilos.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'miapp/temas.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'miapp/cuenta.css' %}?v=7">
+  <link rel="stylesheet" href="{% static 'miapp/botones.css' %}?v=2">
+  <script defer src="{% static 'miapp/cuenta.js' %}?v=2"></script>
   <script defer src="{% static 'miapp/vendor/bootstrap.bundle.min.js' %}"></script>
   <script defer src="{% static 'miapp/interfaz.js' %}?v=2"></script>
 </head>
@@ -38,9 +38,9 @@
   <div class="sidebar-account"><span class="avatar">{{ user.username|first|upper }}</span><div class="account-text"><strong>{{ user.username }}</strong><span>Sesión iniciada</span></div><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout-button" aria-label="Cerrar sesión" data-bs-toggle="tooltip" title="Cerrar sesión"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></button></form></div>
 </aside>
 <div class="app-shell">
-  <header class="topbar"><div class="d-flex align-items-center gap-3"><button class="icon-button d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menú"><i class="bi bi-list" aria-hidden="true"></i></button><span class="breadcrumb-label">Mi espacio <span>/</span> <strong>{% block seccion %}Vista general{% endblock %}</strong></span></div><div class="topbar-right"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"><i class="bi bi-moon" data-theme-icon aria-hidden="true"></i><span data-theme-label>Modo oscuro</span></button>{% include "miapp/includes/cuenta.html" %}</div></header>
+  <header class="topbar"><div class="d-flex align-items-center gap-3"><button class="icon-button d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menú"><i class="bi bi-list" aria-hidden="true"></i></button><span class="breadcrumb-label">Mi espacio <span>/</span> <strong>{% block seccion %}Vista general{% endblock %}</strong></span></div><div class="topbar-right"><time class="account-date" datetime="{% now 'Y-m-d' %}" data-clock-url="{% url 'hora_actual' %}"><span>{% now "d M Y" %}</span><span class="account-clock">{% now "H:i:s" %}</span><i class="bi bi-calendar3" aria-hidden="true"></i></time><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><i class="bi bi-moon-fill" data-theme-icon aria-hidden="true"></i></button>{% include "miapp/includes/cuenta.html" %}</div></header>
 {% else %}
-<header class="auth-header"><a class="auth-brand" href="{% url 'login' %}"><span class="brand-mark"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>RCKTCRUD®</a><div class="auth-header-tools"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"><i class="bi bi-moon" data-theme-icon aria-hidden="true"></i><span data-theme-label>Modo oscuro</span></button></div></header>
+<header class="auth-header"><a class="auth-brand" href="{% url 'login' %}"><span class="brand-mark"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>RCKTCRUD®</a><div class="auth-header-tools"><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><i class="bi bi-moon-fill" data-theme-icon aria-hidden="true"></i></button></div></header>
 <div class="auth-shell">
 {% endif %}
   <main id="contenido" tabindex="-1">{% if messages %}{% for message in messages %}<div class="alert app-alert" role="status">{{ message }}</div>{% endfor %}{% endif %}{% block contenido %}{% endblock %}</main>

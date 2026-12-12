@@ -5,8 +5,9 @@ from django.contrib.auth.forms import UserCreationForm
 from django.db import transaction
 from django.db.models import Value
 from django.db.models.functions import Greatest
-from django.http import Http404, HttpResponse, HttpResponseBadRequest
+from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from .forms import DatoForm, PerfilForm
@@ -137,3 +138,16 @@ def leer_notificaciones(request):
     # Solo marco los avisos que se mostraron; los que lleguen después siguen pendientes.
     Perfil.objects.filter(pk=actual.pk).update(ultima_notificacion=Greatest("ultima_notificacion", Value(limite)))
     return redirect("admin:index" if request.POST.get("origen") == "admin" and request.user.is_staff else "panel")
+
+
+@login_required
+@require_http_methods(["GET"])
+def hora_actual(request):
+    """Devuelve la hora actual del servidor en formato HH:MM:SS y timestamp en ms."""
+    ahora = timezone.localtime()
+    response = JsonResponse({
+        "hora": ahora.strftime("%H:%M:%S"),
+        "timestamp": int(ahora.timestamp() * 1000),
+    })
+    response["Cache-Control"] = "no-store"
+    return response

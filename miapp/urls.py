@@ -8,6 +8,7 @@ urlpatterns = [
     path("perfil/", views.perfil, name="perfil"),
     path("perfil/foto/", views.foto_perfil, name="foto_perfil"),
     path("notificaciones/leidas/", views.leer_notificaciones, name="leer_notificaciones"),
+    path("api/hora/", views.hora_actual, name="hora_actual"),
     path("", views.panel, name="panel"),
     path("registros/", views.lista, name="lista"),
     path("crear/", views.crear, name="crear"),

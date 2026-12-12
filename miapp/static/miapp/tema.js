@@ -9,12 +9,14 @@
     document.documentElement.style.colorScheme = theme;
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
       const dark = theme === 'dark';
+      const labelText = dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
       button.setAttribute('aria-pressed', String(dark));
-      button.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+      button.setAttribute('aria-label', labelText);
+      button.setAttribute('title', labelText);
       const label = button.querySelector('[data-theme-label]');
       const icon = button.querySelector('[data-theme-icon]');
       if (label) label.textContent = dark ? 'Modo claro' : 'Modo oscuro';
-      if (icon) icon.className = dark ? 'bi bi-sun' : 'bi bi-moon';
+      if (icon) icon.className = dark ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
     });
   };
   apply(current);

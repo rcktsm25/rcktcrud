@@ -1,6 +1,6 @@
 /* Comparto el selector de tema y ajusto los contrastes sin cambiar la distribución del CRUD. */
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:11px Arial,sans-serif;min-height:36px;cursor:pointer;white-space:nowrap}
-.theme-toggle:hover{background:var(--lime);color:#111;border-color:#111}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:36px;padding:4px;border:1px solid transparent;border-radius:0;background:transparent;color:var(--ink);font-size:19px;line-height:1;cursor:pointer}
+.theme-toggle:hover{border-color:var(--ink)}
 .auth-header-tools{display:flex;align-items:center;gap:24px}
 html[data-theme="dark"]{--paper:#191a17;--ink:#f0efe7;--muted:#b7b8aa;--line:#62635a;--bs-body-bg:var(--paper);--bs-body-color:var(--ink);--bs-border-color:#62635a;color-scheme:dark}
 [data-theme="dark"] body{background:var(--paper);color:var(--ink)}
@@ -46,7 +46,7 @@ html[data-theme="dark"]{--paper:#191a17;--ink:#f0efe7;--muted:#b7b8aa;--line:#62
 [data-theme="dark"] .line-chart pattern path{stroke:#d2d7bc}
 [data-theme="dark"] .line-chart circle{fill:#f0efe7;stroke:#f0efe7}
 [data-theme="dark"] .line-chart circle:last-of-type{fill:var(--lime);stroke:var(--lime)}
-@media(max-width:575.98px){.topbar-right{gap:10px}.topbar-right .avatar{display:none}.theme-toggle{padding:8px;font-size:10px}.topbar .theme-toggle span{display:none}.auth-header-tools{gap:8px}.auth-header-tools>.tiny-label{display:none}[data-theme="dark"] .records-table tr[data-record]{border-color:var(--line)}}
+@media(max-width:575.98px){.topbar-right{gap:10px}.topbar-right .avatar{display:none}.auth-header-tools{gap:8px}.auth-header-tools>.tiny-label{display:none}[data-theme="dark"] .records-table tr[data-record]{border-color:var(--line)}}
 [data-theme="dark"] .sidebar{background:#111!important;color:#f3f2ed}
 [data-theme="dark"] .app-footer{background:#111;color:#e1e1d6}
 [data-theme="dark"] .art-grid{background-color:#111}

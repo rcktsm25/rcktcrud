@@ -15,5 +15,4 @@
       <div class="account-dropdown profile-dropdown"><span class="profile-username">@{{ user.username }}</span><a href="{% url 'perfil' %}" class="account-action"><i class="bi bi-person-gear" aria-hidden="true"></i> Editar mi perfil</a>{% if admin_header %}<div class="admin-profile-actions">{% include "admin/rckt_userlinks.html" %}</div>{% endif %}</div>
     </details>
   </div>
-  {% if not admin_header %}<time class="account-date" datetime="{% now 'Y-m-d' %}">{% now "d M Y" %}<i class="bi bi-calendar3" aria-hidden="true"></i></time>{% endif %}
 </div>

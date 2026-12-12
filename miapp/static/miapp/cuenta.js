@@ -12,4 +12,37 @@
     if (event.key !== 'Escape') return;
     menus.filter(menu => menu.open).forEach(menu => { menu.open = false; menu.querySelector('summary').focus(); });
   });
+
+  const dateEl = document.querySelector('.account-date[data-clock-url]');
+  const clockEl = dateEl ? dateEl.querySelector('.account-clock') : null;
+  if (!dateEl || !clockEl) return;
+
+  const url = dateEl.dataset.clockUrl;
+  const formatter = new Intl.DateTimeFormat('es-CL', {
+    timeZone: 'America/Santiago',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+  let offset = 0;
+
+  const renderClock = () => {
+    clockEl.textContent = formatter.format(new Date(Date.now() + offset));
+  };
+
+  const syncClock = () => {
+    fetch(url, { credentials: 'same-origin', cache: 'no-store' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (!data || typeof data.timestamp !== 'number') return;
+        offset = data.timestamp - Date.now();
+        renderClock();
+      })
+      .catch(() => { /* Si falla la red, el reloj sigue avanzando con la hora local. */ });
+  };
+
+  syncClock();
+  setInterval(renderClock, 1000);
+  setInterval(() => { if (document.visibilityState === 'visible') syncClock(); }, 60000);
 })();
