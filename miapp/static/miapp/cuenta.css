@@ -46,7 +46,7 @@ body .notice-list p { margin:5px 0; padding:0; font:12px/1.5 Arial,sans-serif; o
   #header .account-tools { margin-left:0; }
 }
 
-/* Distribuyo el encabezado en dos filas para no comprimir todas las acciones. */
+/* Dejo los controles visibles en una fila y las acciones de cuenta dentro del perfil. */
 body:not(.login) #container { height:auto; }
 body:not(.login) #header {
   flex-shrink:0;
@@ -55,41 +55,31 @@ body:not(.login) #header {
   align-items:center;
   gap:16px 24px;
   height:auto;
-  padding:20px 28px 16px;
+  min-height:88px;
+  padding:18px 28px;
 }
-body:not(.login) #branding { grid-column:1; grid-row:1; min-width:0; }
-.admin-header-brand>a { display:flex; flex-direction:column; align-items:flex-start; gap:5px; line-height:1.2; }
-.admin-header-brand>a span { margin:0; font-size:9px; letter-spacing:.8px; }
-.admin-account-controls { grid-column:2; grid-row:1; display:flex; align-items:center; gap:22px; min-width:0; }
+body:not(.login) #branding { min-width:0; }
+.admin-header-brand>a { display:flex; flex-direction:column; align-items:flex-start; gap:6px; line-height:1.2; }
+.admin-header-brand>a span { margin:0; font-size:9px; letter-spacing:.6px; color:var(--muted); }
+.admin-account-controls { display:flex; align-items:center; gap:20px; min-width:0; }
 .admin-account-controls>.theme-toggle { order:-1; }
-body:not(.login) #user-tools {
-  grid-column:1 / -1;
-  grid-row:2;
-  display:flex;
-  width:100%;
-  margin:0;
-  padding:14px 0 0;
-  border-top:1px solid var(--line);
-  gap:10px;
-  align-items:center;
-  justify-content:flex-end;
+.admin-account-controls .account-tools-row { gap:16px; }
+.admin-account-controls .profile-popover { padding-left:16px; border-left:1px solid var(--line); }
+.admin-profile-actions { display:grid; gap:7px; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+#header .admin-profile-actions .admin-header-button {
+  display:flex; align-items:center; justify-content:flex-start; gap:10px; width:100%;
+  min-height:38px; padding:10px; border:1px solid var(--line); background:transparent;
+  color:var(--ink); font:12px/1.4 Arial,sans-serif; text-decoration:none; text-transform:none;
 }
-#user-tools .admin-welcome-user { margin-right:auto; white-space:normal; overflow-wrap:anywhere; }
-#user-tools .admin-header-button { min-height:38px; padding:9px 12px; }
-#user-tools #logout-form { margin:0; padding:0; }
+#header .admin-profile-actions .admin-header-button:hover { background:var(--darkened-bg); border-color:var(--ink); }
+.admin-profile-actions #logout-form { display:block; margin:0; padding:0; }
 @media(max-width:767px) {
   .topbar { flex-wrap:wrap; gap:16px; }
   .topbar-right { width:100%; justify-content:space-between; }
   body:not(.login) #header { padding:16px; gap:16px; }
   body:not(.login) #branding { grid-column:1 / -1; }
-  .admin-account-controls { grid-column:1 / -1; grid-row:2; justify-content:space-between; gap:12px; }
-  body:not(.login) #user-tools { grid-row:3; flex-wrap:wrap; }
-  #user-tools .admin-welcome-user { flex-basis:100%; margin:0 0 4px; text-align:left; }
+  .admin-account-controls { grid-column:1 / -1; justify-content:space-between; gap:12px; }
   .admin-header-brand>a span { display:block; }
-}
-@media(max-width:420px) {
-  body:not(.login) #user-tools { display:grid; grid-template-columns:1fr 1fr; }
-  #user-tools .admin-welcome-user { grid-column:1 / -1; }
-  #user-tools #logout-form { grid-column:1 / -1; }
-  #user-tools .admin-header-button { width:100%; font-size:10px; padding:9px 6px; }
+  .admin-account-controls .account-tools-row { gap:10px; }
+  .admin-account-controls .profile-popover { padding-left:10px; }
 }

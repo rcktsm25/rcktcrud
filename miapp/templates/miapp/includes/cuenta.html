@@ -12,8 +12,8 @@
     </details>
     <details class="account-popover profile-popover">
       <summary class="account-summary"><span class="profile-avatar">{% if perfil_actual.foto %}<img src="{% url 'foto_perfil' %}" alt="" width="34" height="34">{% else %}{{ user.username|first|upper }}{% endif %}</span><span class="profile-identity"><strong>{{ nombre_perfil }}</strong><small>{% if perfil_actual.cargo %}{{ perfil_actual.cargo }}{% elif user.is_staff %}Administrador{% else %}Usuario de consulta{% endif %}</small></span><i class="bi bi-chevron-down" aria-hidden="true"></i><span class="visually-hidden account-sr-only">Abrir menú de perfil</span></summary>
-      <div class="account-dropdown profile-dropdown"><span class="profile-username">@{{ user.username }}</span><a href="{% url 'perfil' %}" class="account-action"><i class="bi bi-person-gear" aria-hidden="true"></i> Editar mi perfil</a></div>
+      <div class="account-dropdown profile-dropdown"><span class="profile-username">@{{ user.username }}</span><a href="{% url 'perfil' %}" class="account-action"><i class="bi bi-person-gear" aria-hidden="true"></i> Editar mi perfil</a>{% if admin_header %}<div class="admin-profile-actions">{% include "admin/rckt_userlinks.html" %}</div>{% endif %}</div>
     </details>
   </div>
-  <time class="account-date" datetime="{% now 'Y-m-d' %}">{% now "d M Y" %}<i class="bi bi-calendar3" aria-hidden="true"></i></time>
+  {% if not admin_header %}<time class="account-date" datetime="{% now 'Y-m-d' %}">{% now "d M Y" %}<i class="bi bi-calendar3" aria-hidden="true"></i></time>{% endif %}
 </div>
