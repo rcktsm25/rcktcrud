@@ -28,7 +28,7 @@ python manage.py runserver
 
 Abro http://127.0.0.1:8000/. En Windows activo el entorno con `venv\Scripts\activate`.
 
-La pauta pide mysqlclient con `ssl_mode="REQUIRED"`. En mi Mac falla su biblioteca nativa, por eso dejé PyMySQL como alternativa con verificación TLS. Detallé esa diferencia en [la revisión de la pauta](REVISION_PAUTA.md).
+La pauta pide mysqlclient con `ssl_mode="REQUIRED"`. En mi Mac falla su biblioteca nativa, por eso dejé PyMySQL como alternativa con verificación TLS.
 
 ## 3. Cuenta de prueba
 
@@ -43,16 +43,13 @@ El acceso usa `LoginView`, `LogoutView` y `login_required`. Solo los administrad
 Para comprobarlo ejecuto:
 
 ```sh
-RCKT_SQLITE_PATH=pruebas.sqlite3 python manage.py test miapp
 python manage.py check
 ```
 
-Antes de publicar el sitio debo configurar HTTPS, `DJANGO_ENV=production`, una clave privada, dominios permitidos y límites de acceso. También debo cambiar las claves administrativas y desactivar la cuenta de prueba. Dejé los detalles en [la revisión de seguridad](security_best_practices_report.md).
+Antes de publicar el sitio debo configurar HTTPS, `DJANGO_ENV=production`, una clave privada, dominios permitidos y límites de acceso. También debo cambiar las claves administrativas y desactivar la cuenta de prueba.
 
 ## 5. Evidencias
 
-- [Panel](capturas/dashboard-desktop.png), [administrador](capturas/admin-claro.png) y [perfil](capturas/perfil-claro.png).
 - [SQL Editor de TiDB con las tablas](capturas/tidb-sql-editor.png).
-- [Revisión de la pauta](REVISION_PAUTA.md).
 
 Diseño y desarrollo: **rcktDev**.
