@@ -1,0 +1,41 @@
+/* Comparto la interacción de Crear registro entre el CRUD y el administrador. */
+:root { --button-shadow: #111111; }
+[data-theme="dark"] { --button-shadow: #8e9d55; }
+
+body :is(button, input[type="submit"], input[type="button"], input[type="reset"], .btn, .button, .icon-button, .sidebar-cta, .admin-header-button, .object-tools a, .submit-row a, .related-widget-wrapper-link, .cancel-link, .addlink, .changelink, .deletelink, .historylink, .selector-chooseall, .selector-clearall, .account-summary, .notice-summary, .account-action):not(.admin-menu-backdrop) {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+
+@media (hover: hover) {
+  body :is(button, input[type="submit"], input[type="button"], input[type="reset"], .btn, .button, .icon-button, .sidebar-cta, .admin-header-button, .object-tools a, .submit-row a, .related-widget-wrapper-link, .cancel-link, .addlink, .changelink, .deletelink, .historylink, .selector-chooseall, .selector-clearall, .account-summary, .notice-summary, .account-action):not(.admin-menu-backdrop):not(:disabled):not(.disabled):not([aria-disabled="true"]):hover {
+    box-shadow: 3px 3px 0 var(--button-shadow) !important;
+  }
+}
+
+body :is(button, input[type="submit"], input[type="button"], input[type="reset"], .btn, .button, .icon-button, .sidebar-cta, .admin-header-button, .object-tools a, .submit-row a, .related-widget-wrapper-link, .cancel-link, .addlink, .changelink, .deletelink, .historylink, .selector-chooseall, .selector-clearall, .account-summary, .notice-summary, .account-action):not(.admin-menu-backdrop):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+body :is(button, input[type="submit"], input[type="button"], input[type="reset"], .btn, .button, .icon-button, .sidebar-cta, .admin-header-button, .object-tools a, .submit-row a, .related-widget-wrapper-link, .cancel-link, .addlink, .changelink, .deletelink, .historylink, .selector-chooseall, .selector-clearall, .account-summary, .notice-summary, .account-action):not(.admin-menu-backdrop):not(:disabled):not(.disabled):not([aria-disabled="true"]):active {
+  box-shadow: none !important;
+}
+
+/* Respeto la preferencia de quienes desactivan las animaciones del sistema. */
+@media (prefers-reduced-motion: reduce) {
+  body :is(button, input[type="submit"], input[type="button"], input[type="reset"], .btn, .button, .icon-button, .sidebar-cta, .admin-header-button, .object-tools a, .submit-row a, .related-widget-wrapper-link, .cancel-link, .addlink, .changelink, .deletelink, .historylink, .selector-chooseall, .selector-clearall, .account-summary, .notice-summary, .account-action):not(.admin-menu-backdrop) {
+    transition: none !important;
+  }
+}
+
+input[type="file"]::file-selector-button {
+  background:var(--lime); color:#111; border:1px solid var(--ink); border-radius:0;
+  padding:7px 10px; margin-right:10px; cursor:pointer; transition:box-shadow .18s ease;
+}
+@media (hover:hover) {
+  input[type="file"]::file-selector-button:hover { box-shadow:3px 3px 0 var(--button-shadow); }
+}
+input[type="file"]::file-selector-button:active { box-shadow:none; }
+@media (prefers-reduced-motion:reduce) {
+  input[type="file"]::file-selector-button { transition:none; }
+}

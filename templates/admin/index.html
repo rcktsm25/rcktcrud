@@ -1,0 +1,6 @@
+{% extends "admin/index.html" %}
+{% block nav-sidebar %}{% include "admin/rckt_sidebar.html" %}{% endblock %}
+{% block content_title %}
+  <div class="admin-cover"><h1>ADMINISTRACIÓN.</h1><span class="admin-cover-cross" aria-hidden="true">+</span><p>DATOS. PRODUCTOS. USUARIOS.</p></div>
+  <div class="admin-welcome"><h2>HOLA, {{ user.get_username }}.</h2><p>Administra las tablas y los permisos de tu proyecto.</p></div>
+{% endblock %}

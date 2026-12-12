@@ -1,0 +1,19 @@
+<div class="account-tools">
+  <div class="account-tools-row">
+    <details class="account-popover notice-popover">
+      <summary class="notice-summary" aria-label="Notificaciones: {{ avisos_pendientes }} sin leer"><i class="bi bi-bell-fill" aria-hidden="true"></i>{% if avisos_pendientes %}<span class="notice-dot" aria-hidden="true"></span>{% endif %}</summary>
+      <section class="account-dropdown notice-dropdown" aria-label="Notificaciones">
+        <div class="notice-heading"><h2>Notificaciones</h2><span>{{ avisos_pendientes }} sin leer</span></div>
+        <ul class="notice-list">
+          {% for aviso in notificaciones %}<li class="{% if aviso.id > ultimo_aviso_leido %}notice-unread{% endif %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><div><strong>{% if aviso.autor %}{{ aviso.autor.get_full_name|default:aviso.autor.username }}{% else %}Administrador{% endif %}</strong><p>{{ aviso.texto }}</p><time datetime="{{ aviso.fecha|date:'c' }}">{{ aviso.fecha|date:"d M, H:i" }}</time></div></li>{% empty %}<li class="notice-empty">No tienes notificaciones todavía.</li>{% endfor %}
+        </ul>
+        {% if avisos_pendientes %}<form method="post" action="{% url 'leer_notificaciones' %}" class="notice-actions">{% csrf_token %}<input type="hidden" name="hasta" value="{{ ultimo_aviso }}"><input type="hidden" name="origen" value="{% if request.resolver_match.app_name == 'admin' %}admin{% endif %}"><button type="submit" class="account-action">Marcar como leídas <i class="bi bi-check2-all" aria-hidden="true"></i></button></form>{% endif %}
+      </section>
+    </details>
+    <details class="account-popover profile-popover">
+      <summary class="account-summary"><span class="profile-avatar">{% if perfil_actual.foto %}<img src="{% url 'foto_perfil' %}" alt="" width="34" height="34">{% else %}{{ user.username|first|upper }}{% endif %}</span><span class="profile-identity"><strong>{{ nombre_perfil }}</strong><small>{% if perfil_actual.cargo %}{{ perfil_actual.cargo }}{% elif user.is_staff %}Administrador{% else %}Usuario de consulta{% endif %}</small></span><i class="bi bi-chevron-down" aria-hidden="true"></i><span class="visually-hidden account-sr-only">Abrir menú de perfil</span></summary>
+      <div class="account-dropdown profile-dropdown"><span class="profile-username">@{{ user.username }}</span><a href="{% url 'perfil' %}" class="account-action"><i class="bi bi-person-gear" aria-hidden="true"></i> Editar mi perfil</a></div>
+    </details>
+  </div>
+  <time class="account-date" datetime="{% now 'Y-m-d' %}">{% now "d M Y" %}<i class="bi bi-calendar3" aria-hidden="true"></i></time>
+</div>

@@ -1,0 +1,6 @@
+{% extends "miapp/base.html" %}
+{% block titulo %}Mi perfil{% endblock %}{% block seccion %}Mi perfil{% endblock %}
+{% block contenido %}
+<section class="page-heading"><div><p class="eyebrow">MI CUENTA / PERFIL</p><h1>MI PERFIL.</h1><p class="muted">Actualiza tu información y tu foto.</p></div></section>
+<div class="row g-4"><div class="col-lg-8"><section class="panel form-panel"><div class="panel-heading"><h2>Información personal</h2><i class="bi bi-person" aria-hidden="true"></i></div><form method="post" enctype="multipart/form-data" class="editor-form">{% csrf_token %}{% include "miapp/includes/campos.html" %}<div class="form-actions"><a class="btn btn-outline-dark" href="{% url 'panel' %}">Volver al panel</a><button class="btn btn-lime" type="submit">Guardar perfil <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div></form></section></div><div class="col-lg-4"><aside class="panel profile-preview"><span class="profile-avatar profile-avatar-large">{% if perfil_actual.foto %}<img src="{% url 'foto_perfil' %}" alt="Tu foto de perfil" width="128" height="128">{% else %}{{ user.username|first|upper }}{% endif %}</span><h2>{{ nombre_perfil }}</h2><p>{{ perfil_actual.cargo|default:"Mi cuenta" }}</p><span class="badge-outline">@{{ user.username }}</span></aside></div></div>
+{% endblock %}

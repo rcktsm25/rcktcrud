@@ -1,0 +1,95 @@
+/* Ordeno la campana, la foto y la fecha como en la referencia. */
+.account-tools { display:flex; flex-direction:column; align-items:flex-end; gap:8px; color:var(--ink); font:12px Arial,Helvetica,sans-serif; }
+.account-tools-row { display:flex; align-items:center; gap:14px; }
+.account-popover { position:relative; }
+.account-popover summary { list-style:none; cursor:pointer; }
+.account-popover summary::-webkit-details-marker { display:none; }
+.account-summary,.notice-summary { display:flex; align-items:center; border:1px solid transparent; padding:4px; gap:10px; color:var(--ink); background:transparent; }
+.account-summary:hover,.notice-summary:hover { border-color:var(--ink); }
+.notice-summary { position:relative; font-size:19px; width:34px; height:36px; justify-content:center; }
+.notice-dot { position:absolute; width:8px; height:8px; background:var(--lime); border:1px solid var(--ink); top:3px; right:4px; border-radius:50%; }
+.profile-avatar { width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; background:var(--lime); color:#111; border:1px solid var(--ink); font-weight:bold; overflow:hidden; }
+.profile-avatar img { width:100%; height:100%; object-fit:cover; }
+.profile-identity { display:flex; flex-direction:column; gap:4px; text-align:left; max-width:155px; }
+.profile-identity strong { font-family:Anton,Arial,sans-serif; font-size:14px; font-weight:400; text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.profile-identity small { font:10px Arial,sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.account-date { display:flex; align-items:center; gap:12px; padding:6px 9px; border:1px solid var(--ink); font-size:10px; font-weight:bold; text-transform:uppercase; }
+.account-dropdown { position:absolute; top:calc(100% + 10px); right:0; z-index:1050; width:250px; border:1px solid var(--ink); background:var(--paper); color:var(--ink); box-shadow:4px 4px 0 #1114; text-align:left; }
+.notice-dropdown { width:350px; right:-120px; }
+.profile-dropdown { padding:12px; }
+.profile-username { display:block; padding:5px 8px 12px; overflow-wrap:anywhere; }
+body .account-action { display:flex; align-items:center; justify-content:space-between; gap:9px; padding:10px; border:1px solid var(--ink); background:var(--lime); color:#111; width:100%; font:12px Arial,sans-serif; text-decoration:none; cursor:pointer; box-sizing:border-box; }
+.notice-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px; border-bottom:1px solid var(--ink); }
+body .notice-heading h2 { font:20px Anton,Arial,sans-serif; margin:0; padding:0; color:var(--ink); }
+.notice-heading>span { font-size:10px; white-space:nowrap; }
+body .notice-list { list-style:none; margin:0; padding:0; max-height:360px; overflow:auto; }
+body .notice-list li { display:flex; gap:12px; padding:14px 16px; margin:0; border-bottom:1px solid #8885; font-size:12px; }
+.notice-list li>i { padding-top:2px; }
+.notice-list li>div { min-width:0; }
+body .notice-list p { margin:5px 0; padding:0; font:12px/1.5 Arial,sans-serif; overflow-wrap:anywhere; }
+.notice-list time { font-size:10px; opacity:.7; }
+.notice-unread { border-left:4px solid var(--lime); }
+.notice-actions { padding:12px; margin:0; }
+.profile-preview { padding:28px; text-align:center; overflow-wrap:anywhere; }
+.profile-avatar-large { width:128px; height:128px; font-size:50px; margin-bottom:18px; }
+.account-sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.topbar { height:auto; min-height:100px; padding-top:16px; padding-bottom:16px; }
+.topbar-right { gap:18px; }
+#header .account-tools { margin-left:auto; }
+@media(max-width:575px) {
+  .topbar { flex-wrap:wrap; gap:14px; padding-top:14px; padding-bottom:14px; }
+  .topbar-right { width:100%; justify-content:space-between; gap:8px; }
+  .account-tools-row { gap:7px; }
+  .profile-identity { max-width:110px; }
+  .notice-dropdown { position:fixed; top:150px; right:16px; left:16px; width:auto; max-height:calc(100dvh - 170px); overflow:auto; }
+  .profile-dropdown { width:220px; }
+  #header .account-tools { margin-left:0; }
+}
+
+/* Distribuyo el encabezado en dos filas para no comprimir todas las acciones. */
+body:not(.login) #container { height:auto; }
+body:not(.login) #header {
+  flex-shrink:0;
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  align-items:center;
+  gap:16px 24px;
+  height:auto;
+  padding:20px 28px 16px;
+}
+body:not(.login) #branding { grid-column:1; grid-row:1; min-width:0; }
+.admin-header-brand>a { display:flex; flex-direction:column; align-items:flex-start; gap:5px; line-height:1.2; }
+.admin-header-brand>a span { margin:0; font-size:9px; letter-spacing:.8px; }
+.admin-account-controls { grid-column:2; grid-row:1; display:flex; align-items:center; gap:22px; min-width:0; }
+.admin-account-controls>.theme-toggle { order:-1; }
+body:not(.login) #user-tools {
+  grid-column:1 / -1;
+  grid-row:2;
+  display:flex;
+  width:100%;
+  margin:0;
+  padding:14px 0 0;
+  border-top:1px solid var(--line);
+  gap:10px;
+  align-items:center;
+  justify-content:flex-end;
+}
+#user-tools .admin-welcome-user { margin-right:auto; white-space:normal; overflow-wrap:anywhere; }
+#user-tools .admin-header-button { min-height:38px; padding:9px 12px; }
+#user-tools #logout-form { margin:0; padding:0; }
+@media(max-width:767px) {
+  .topbar { flex-wrap:wrap; gap:16px; }
+  .topbar-right { width:100%; justify-content:space-between; }
+  body:not(.login) #header { padding:16px; gap:16px; }
+  body:not(.login) #branding { grid-column:1 / -1; }
+  .admin-account-controls { grid-column:1 / -1; grid-row:2; justify-content:space-between; gap:12px; }
+  body:not(.login) #user-tools { grid-row:3; flex-wrap:wrap; }
+  #user-tools .admin-welcome-user { flex-basis:100%; margin:0 0 4px; text-align:left; }
+  .admin-header-brand>a span { display:block; }
+}
+@media(max-width:420px) {
+  body:not(.login) #user-tools { display:grid; grid-template-columns:1fr 1fr; }
+  #user-tools .admin-welcome-user { grid-column:1 / -1; }
+  #user-tools #logout-form { grid-column:1 / -1; }
+  #user-tools .admin-header-button { width:100%; font-size:10px; padding:9px 6px; }
+}

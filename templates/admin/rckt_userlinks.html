@@ -1,0 +1,3 @@
+<a class="admin-header-button" href="{% url 'panel' %}"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> Ver mi espacio</a>
+  {% if user.has_usable_password %}<a class="admin-header-button" href="{% url 'admin:password_change' %}"><i class="bi bi-key" aria-hidden="true"></i> Cambiar contraseña</a>{% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit" class="admin-header-button"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión</button></form>

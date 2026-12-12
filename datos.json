@@ -1,0 +1,92 @@
+[
+  {
+    "model": "miapp.dato",
+    "pk": 1,
+    "fields": {
+      "nombre": "Cuadernos",
+      "valor": 24,
+      "fecha_creacion": "2026-12-11T12:00:00Z",
+      "activo": true
+    }
+  },
+  {
+    "model": "miapp.dato",
+    "pk": 2,
+    "fields": {
+      "nombre": "Lápices",
+      "valor": 68,
+      "fecha_creacion": "2026-12-11T12:00:00Z",
+      "activo": true
+    }
+  },
+  {
+    "model": "miapp.dato",
+    "pk": 3,
+    "fields": {
+      "nombre": "Carpetas",
+      "valor": 32,
+      "fecha_creacion": "2026-12-11T12:00:00Z",
+      "activo": true
+    }
+  },
+  {
+    "model": "miapp.dato",
+    "pk": 4,
+    "fields": {
+      "nombre": "Marcadores",
+      "valor": 18,
+      "fecha_creacion": "2026-12-11T12:00:00Z",
+      "activo": true
+    }
+  },
+  {
+    "model": "miapp.dato",
+    "pk": 5,
+    "fields": {
+      "nombre": "Libretas",
+      "valor": 45,
+      "fecha_creacion": "2026-12-11T12:00:00Z",
+      "activo": true
+    }
+  },
+  {
+    "model": "miapp.dato",
+    "pk": 6,
+    "fields": {
+      "nombre": "Archivadores",
+      "valor": 12,
+      "fecha_creacion": "2026-12-11T12:00:00Z",
+      "activo": true
+    }
+  },
+  {
+    "model": "miapp.producto",
+    "pk": 1,
+    "fields": {
+      "nombre": "Cuaderno A5",
+      "precio": "2490.00",
+      "stock": 24,
+      "disponible": true
+    }
+  },
+  {
+    "model": "miapp.producto",
+    "pk": 2,
+    "fields": {
+      "nombre": "Lápiz grafito",
+      "precio": "490.00",
+      "stock": 68,
+      "disponible": true
+    }
+  },
+  {
+    "model": "miapp.producto",
+    "pk": 3,
+    "fields": {
+      "nombre": "Carpeta oficio",
+      "precio": "1290.00",
+      "stock": 32,
+      "disponible": true
+    }
+  }
+]

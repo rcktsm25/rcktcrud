@@ -1,0 +1,7 @@
+{
+  "NAME": "mi_crud",
+  "USER": "TU_USUARIO_TIDB",
+  "PASSWORD": "xxxx",
+  "HOST": "TU_HOST_TIDB",
+  "PORT": "4000"
+}

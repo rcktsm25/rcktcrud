@@ -1,0 +1,19 @@
+{# Muestro solo las tablas que Django permite consultar a la cuenta actual. #}
+<aside id="rckt-admin-sidebar" class="admin-sidebar" aria-label="Menú del administrador">
+  <a class="admin-logo" href="{% url 'admin:index' %}"><span>↗</span> RCKTCRUD®</a>
+  <button type="button" class="admin-menu-close" aria-label="Cerrar menú">×</button>
+  <nav aria-label="Administración">
+    <p class="admin-nav-label">MI ESPACIO</p>
+    <a class="admin-nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}" href="{% url 'admin:index' %}" {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}><i class="bi bi-grid" aria-hidden="true"></i> Vista general</a>
+    {% for app in available_apps %}
+      <p class="admin-nav-label">{{ app.name }}</p>
+      {% for model in app.models %}{% if model.admin_url %}
+        <a class="admin-nav-link {% if model.admin_url in request.path %}active{% endif %}" href="{{ model.admin_url }}" {% if model.admin_url in request.path %}aria-current="page"{% endif %}><i class="bi {% if model.object_name == 'User' %}bi-people{% elif model.object_name == 'Group' %}bi-person-badge{% elif model.object_name == 'Producto' %}bi-box-seam{% else %}bi-stack{% endif %}" aria-hidden="true"></i> {{ model.name }}</a>
+      {% endif %}{% endfor %}
+    {% endfor %}
+    <p class="admin-nav-label">RCKTCRUD</p>
+    <a class="admin-nav-link" href="{% url 'panel' %}"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> Volver a mi espacio</a>
+  </nav>
+  <div class="admin-sidebar-note"><small>SESIÓN INICIADA</small><span>{{ user.get_username }}</span></div>
+</aside>
+<button class="admin-menu-backdrop" type="button" aria-label="Cerrar menú" tabindex="-1" hidden></button>

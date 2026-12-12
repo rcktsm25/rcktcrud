@@ -1,0 +1,18 @@
+# No subo el entorno, las claves ni las bases de datos locales.
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*
+!.env.example
+config/conexion.local.json
+.playwright-cli/
+output/
+.DS_Store
+*.log
+
+config/secret.local.key
+staticfiles/
