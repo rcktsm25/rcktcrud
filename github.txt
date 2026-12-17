@@ -1,6 +1,6 @@
- Hola profe, le dejo el repositorio de mi Evaluación N.º 2 del CRUD (Django + TiDB Cloud):                          
-    https://github.com/rcktsm25/rcktcrud                                                                               
-                                                                                                                       
-    Nota: trabajo en macOS, por lo que el proyecto incluye PyMySQL como respaldo automático (con TLS) si falla la      
-    biblioteca nativa de mysqlclient, sin afectar la compatibilidad con Windows/Linux. En el README.md están los pasos 
-    de ejecución y la cuenta de prueba.         
+ Hola profe, le dejo el repositorio de mi Evaluación N.º 2 del CRUD (Django + TiDB Cloud):
+    https://github.com/rcktsm25/rcktcrud
+
+    Nota: trabajo en macOS, por lo que el proyecto incluye PyMySQL como respaldo automático (con TLS) si falla la
+    biblioteca nativa de mysqlclient, sin afectar la compatibilidad con Windows/Linux. En el README.md están los pasos
+    de ejecución y de creación de una cuenta propia.

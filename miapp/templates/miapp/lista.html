@@ -2,6 +2,14 @@
 {% block titulo %}Mis registros{% endblock %}
 {% block seccion %}Mis registros{% endblock %}
 {% block contenido %}
+<nav class="mb-3" aria-label="Acceso a los datos">
+  <a href="{% url 'dato-list' %}">Ver la API</a>
+  {% if not user.is_authenticated %}
+    · <a href="{% url 'login' %}">Iniciar sesión</a>
+    · <a href="{% url 'registro' %}">Crear cuenta</a>
+  {% endif %}
+</nav>
+<p class="muted">La consulta es pública. Para crear, editar o eliminar datos en la API, inicia sesión.</p>
 <section class="page-heading">
   <div><p class="eyebrow"><span class="square-dot"></span> RCKTCRUD / REGISTROS</p><h1>MIS REGISTROS.</h1><p class="muted">{% if can_change_dato or can_delete_dato %}Busca, edita o elimina tus datos.{% else %}Consulta y busca tus registros.{% endif %}</p></div>
   {% if can_add_dato %}<a class="btn btn-lime" href="{% url 'crear' %}">Crear registro <i class="bi bi-plus-lg" aria-hidden="true"></i></a>{% endif %}

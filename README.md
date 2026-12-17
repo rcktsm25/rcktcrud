@@ -21,7 +21,7 @@ Creo la base `mi_crud` en TiDB y completo el archivo local con mi conexión. Ese
 
 ```sh
 python manage.py migrate
-python manage.py preparar_demo
+python manage.py preparar_datos
 python manage.py createsuperuser
 python manage.py runserver
 ```
@@ -30,15 +30,17 @@ Abro http://127.0.0.1:8000/. En Windows activo el entorno con `venv\Scripts\acti
 
 La pauta pide mysqlclient con `ssl_mode="REQUIRED"`. En mi Mac falla su biblioteca nativa, por eso dejé PyMySQL como alternativa con verificación TLS.
 
-## 3. Cuenta de prueba
+## 3. Acceso
 
-`preparar_demo` crea el usuario **rckt_demo**, con contraseña **RcktDemo!2026**. Solo puede consultar. Para crear, editar y eliminar uso el administrador que genero con `createsuperuser`.
+Creo mi propia cuenta en `/registro/` o inicio sesión en `/login/`. Para administrar desde Django Admin uso el usuario que genero con `createsuperuser`. El comando `preparar_datos` agrega registros de ejemplo sin crear usuarios ni contraseñas compartidas.
 
 ## 4. Cómo funciona
 
 Las rutas llaman a las vistas, que consultan los modelos y muestran las plantillas. Uso `ModelForm` para validar, POST con CSRF para guardar o eliminar y confirmación antes de borrar. Después vuelvo a la lista.
 
-El acceso usa `LoginView`, `LogoutView` y `login_required`. Solo los administradores con permisos modifican registros. Guardo las visitas al panel en la sesión. Cada usuario edita su perfil y marca sus notificaciones como leídas; las fotos se validan y se convierten a miniaturas.
+El acceso usa `LoginView`, `LogoutView` y `login_required`. El listado `/registros/` es público; el panel exige sesión. Los formularios HTML para modificar registros requieren un administrador con permisos. Guardo las visitas al panel en la sesión. Cada usuario edita su perfil y marca sus notificaciones como leídas; las fotos se validan y se convierten a miniaturas.
+
+La API de la clase 7 está en `/api/datos/` y `/api/datos/<id>/`. Permite consultar sin sesión y crear, editar o eliminar con cualquier usuario autenticado, mediante `IsAuthenticatedOrReadOnly`. Comparte los datos con el listado HTML. Para ver solo JSON uso `/api/datos/?format=json`. Las operaciones con sesión requieren CSRF; el formulario del navegador lo incluye automáticamente.
 
 Para comprobarlo ejecuto:
 
@@ -46,7 +48,7 @@ Para comprobarlo ejecuto:
 python manage.py check
 ```
 
-Antes de publicar el sitio debo configurar HTTPS, `DJANGO_ENV=production`, una clave privada, dominios permitidos y límites de acceso. También debo cambiar las claves administrativas y desactivar la cuenta de prueba.
+Antes de publicar el sitio debo configurar HTTPS, `DJANGO_ENV=production`, una clave privada, dominios permitidos y límites de acceso. Las cuentas administrativas deben usar contraseñas privadas y distintas.
 
 ## 5. Evidencias
 

@@ -9,11 +9,18 @@ from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonRespo
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
+from rest_framework import viewsets
 
 from .forms import DatoForm, PerfilForm
 from .models import Dato, Notificacion, Perfil
 from .notifications import registrar_movimiento
 from .permissions import admin_permission_required
+from .serializers import DatoSerializer
+
+
+class DatoViewSet(viewsets.ModelViewSet):
+    queryset = Dato.objects.all().order_by("id")
+    serializer_class = DatoSerializer
 
 
 @login_required
@@ -27,7 +34,6 @@ def panel(request):
     })
 
 
-@login_required
 def lista(request):
     # Dejo la tabla y sus acciones en /registros/, separadas del resumen.
     datos = Dato.objects.all().order_by("id")

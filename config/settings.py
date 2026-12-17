@@ -82,7 +82,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'miapp'
+    'rest_framework',
+    'miapp',
 ]
 
 MIDDLEWARE = [
@@ -187,6 +188,15 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = "login"             # adónde manda @login_required si no hay sesión
 LOGIN_REDIRECT_URL = "panel"    # adónde ir después de iniciar sesión
 LOGOUT_REDIRECT_URL = "login"   # adónde ir después de cerrar sesión
+
+REST_FRAMEWORK = {
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticatedOrReadOnly",
+    ],
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+}
 # Uso una base separada para las pruebas; la conexión normal sigue siendo TiDB Cloud.
 if os.environ.get("RCKT_SQLITE_PATH"):
     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": os.environ["RCKT_SQLITE_PATH"]}}

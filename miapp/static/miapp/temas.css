@@ -15,7 +15,7 @@ html[data-theme="dark"]{--paper:#191a17;--ink:#f0efe7;--muted:#b7b8aa;--line:#62
 [data-theme="dark"] .sidebar-note{border-color:#525349}
 [data-theme="dark"] .stat-note,[data-theme="dark"] .panel-heading .eyebrow{color:var(--muted)}
 [data-theme="dark"] .stat-card,[data-theme="dark"] .panel,[data-theme="dark"] .search-box,[data-theme="dark"] .badge-outline{border-color:var(--line)}
-[data-theme="dark"] .stat-card:hover{box-shadow:3px 3px 0 #73785a}
+[data-theme="dark"] .stat-card:hover{box-shadow:3px 3px 0 #8e9d55}
 [data-theme="dark"] .chart-footer,[data-theme="dark"] .recent-item,[data-theme="dark"] .panel-bottom-link,[data-theme="dark"] .table-heading{border-color:var(--line)}
 [data-theme="dark"] .recent-item:hover,[data-theme="dark"] .records-table tbody tr[data-record]:hover{background:#2a2d22}
 [data-theme="dark"] .record-icon{background:#e2e3d7;color:#111}

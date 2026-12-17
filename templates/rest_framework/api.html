@@ -1,0 +1,41 @@
+{% extends "miapp/base.html" %}
+{% load static rest_framework %}
+{% block titulo %}API de datos{% endblock %}
+{% block seccion %}API de datos{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'miapp/api.css' %}">{% endblock %}
+{% block contenido %}
+<div class="api-workspace">
+  <section class="page-heading">
+    <div><p class="eyebrow"><span class="square-dot"></span> RCKTCRUD / API</p><h1>TUS DATOS. EN JSON.</h1><p class="muted">Consulta y administra los mismos registros de tu espacio.</p></div>
+    <a class="btn btn-outline-dark" href="{% url 'lista' %}">Ver registros <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </section>
+  <nav class="api-toolbar" aria-label="Acciones de la API">
+    <a class="btn btn-lime" href="{{ request.get_full_path }}">Consultar · GET</a>
+    <a class="btn btn-outline-dark" href="{% add_query_param request 'format' 'json' %}">Ver JSON</a>
+    {% if options_form %}<form action="{{ request.get_full_path }}" data-method="OPTIONS"><button class="btn btn-outline-dark">Opciones · OPTIONS</button></form>{% endif %}
+    {% if delete_form %}<button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#api-delete">Eliminar · DELETE</button>{% endif %}
+  </nav>
+  {% if not user.is_authenticated %}<p class="api-access">La consulta es pública. <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Inicia sesión</a> o <a href="{% url 'registro' %}">crea una cuenta</a> para modificar los datos.</p>{% endif %}
+  <section class="panel api-response" aria-labelledby="api-response-title">
+    <div class="panel-heading"><h2 id="api-response-title">Respuesta</h2><span class="count-badge">HTTP {{ response.status_code }}</span></div>
+    <div class="api-endpoint"><strong>{{ request.method }}</strong> <code>{{ request.get_full_path }}</code></div>
+    <pre class="api-json" tabindex="0" aria-label="Datos de la respuesta">{{ content|urlize }}</pre>
+    <details class="api-headers"><summary>Detalles de la respuesta</summary><pre>{{ response.status_code }} {{ response.status_text }}{% for key, val in response_headers|items %}
+{{ key }}: {{ val }}{% endfor %}</pre></details>
+  </section>
+  {% if display_edit_forms %}
+    {% if post_form %}<section class="panel api-editor"><div class="panel-heading"><h2>Crear registro</h2><span class="tiny-label">POST</span></div><form action="{{ request.get_full_path }}" method="post" class="api-form" novalidate>{% csrf_token %}{{ post_form }}<button class="btn btn-lime">Crear registro · POST <i class="bi bi-plus-lg" aria-hidden="true"></i></button></form></section>{% endif %}
+    {% if put_form %}<section class="panel api-editor"><div class="panel-heading"><h2>Editar registro</h2><span class="tiny-label">PUT</span></div><form action="{{ request.get_full_path }}" data-method="PUT" class="api-form" novalidate>{% csrf_token %}{{ put_form }}<button class="btn btn-lime">Guardar cambios · PUT</button></form></section>{% endif %}
+    {% if raw_data_post_form or raw_data_put_or_patch_form %}<details class="panel api-raw"><summary>Enviar datos JSON</summary>
+      {% if raw_data_post_form %}<form action="{{ request.get_full_path }}" method="post" class="api-form">{% csrf_token %}{% with form=raw_data_post_form %}{% include "rest_framework/raw_data_form.html" %}{% endwith %}<button class="btn btn-lime">Enviar · POST</button></form>
+      {% else %}<form action="{{ request.get_full_path }}" data-method="PUT" class="api-form">{% csrf_token %}{% with form=raw_data_put_or_patch_form %}{% include "rest_framework/raw_data_form.html" %}{% endwith %}{% if raw_data_put_form %}<button class="btn btn-lime">Enviar · PUT</button>{% endif %} {% if raw_data_patch_form %}<button class="btn btn-outline-dark" data-method="PATCH">Actualizar campos · PATCH</button>{% endif %}</form>{% endif %}
+    </details>{% endif %}
+  {% endif %}
+  {% if delete_form %}<div class="modal fade" id="api-delete" tabindex="-1" aria-labelledby="api-delete-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-4" id="api-delete-title">Eliminar registro</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body">Este registro se eliminará también del listado. Esta acción no se puede deshacer.</div><div class="modal-footer"><button class="btn btn-outline-dark" data-bs-dismiss="modal">Cancelar</button><form action="{{ request.get_full_path }}" data-method="DELETE">{% csrf_token %}<button class="btn btn-danger">Sí, eliminar · DELETE</button></form></div></div></div></div>{% endif %}
+</div>
+<script type="application/json" id="drf_csrf">{"csrfHeaderName":"{{ csrf_header_name|default:'X-CSRFToken' }}","csrfToken":"{{ csrf_token }}"}</script>
+<script src="{% static 'rest_framework/js/jquery-3.7.1.min.js' %}"></script>
+<script src="{% static 'rest_framework/js/ajax-form.js' %}"></script>
+<script src="{% static 'rest_framework/js/csrf.js' %}"></script>
+<script src="{% static 'rest_framework/js/load-ajax-form.js' %}"></script>
+{% endblock %}
