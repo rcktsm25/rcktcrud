@@ -35,7 +35,7 @@ def panel(request):
 
 
 def lista(request):
-    # Dejo la tabla y sus acciones en /registros/, separadas del resumen.
+    # Dejo la tabla y sus acciones en /, separadas del resumen.
     datos = Dato.objects.all().order_by("id")
     return render(request, "miapp/lista.html", {"datos": datos, "total": datos.count()})
 

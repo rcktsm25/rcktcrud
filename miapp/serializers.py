@@ -5,4 +5,4 @@ from .models import Dato
 class DatoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Dato
-        fields = ["id", "nombre", "valor"]
+        fields = ["id", "nombre", "valor", "activo"]

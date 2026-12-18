@@ -12,18 +12,9 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 
+import json
 import os
 import ssl
-
-# Intento usar mysqlclient. En este Mac uso PyMySQL si falla la biblioteca nativa.
-try:
-    import MySQLdb
-    MYSQL_OPTIONS = {"ssl_mode": "REQUIRED"}
-except ImportError:
-    import pymysql
-    pymysql.install_as_MySQLdb()
-    # Verifico el certificado y el nombre del servidor con los certificados del sistema.
-    MYSQL_OPTIONS = {"ssl": ssl.create_default_context(cafile="/etc/ssl/cert.pem" if Path("/etc/ssl/cert.pem").exists() else None)}
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -36,7 +27,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 from django.core.exceptions import ImproperlyConfigured
 from django.core.management.utils import get_random_secret_key
 
-ENVIRONMENT = os.environ.get("DJANGO_ENV", "development")
+EN_VERCEL = os.environ.get("VERCEL") == "1"
+ENVIRONMENT = "production" if EN_VERCEL else os.environ.get("DJANGO_ENV", "development")
 if ENVIRONMENT not in {"development", "production"}:
     raise ImproperlyConfigured("DJANGO_ENV debe ser development o production.")
 PRODUCTION = ENVIRONMENT == "production"
@@ -45,6 +37,15 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 ALLOWED_HOSTS = [host.strip() for host in os.environ.get(
     "DJANGO_ALLOWED_HOSTS", "" if PRODUCTION else "localhost,127.0.0.1,[::1]"
 ).split(",") if host.strip()]
+if EN_VERCEL:
+    # Vercel usa dominios distintos para cada vista previa y para producción.
+    for variable in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        host = os.environ.get(variable)
+        if host and host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(host)
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_HSTS_SECONDS = 3600
+
 if PRODUCTION:
     if len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 5 or SECRET_KEY.startswith("django-insecure-"):
         raise ImproperlyConfigured("Configura DJANGO_SECRET_KEY con una clave aleatoria privada de al menos 50 caracteres.")
@@ -122,25 +123,45 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# Leo mi conexión local o variables de entorno. La contraseña no se sube al repositorio.
-import json
-
-conexion_local = BASE_DIR / "config" / "conexion.local.json"
-conexion = json.loads(conexion_local.read_text()) if conexion_local.exists() else {}
-DATABASES = {
-    "default": {
-        "ENGINE": "django_tidb",
-        "NAME": os.environ.get("TIDB_DATABASE", conexion.get("NAME", "mi_crud")),
-        "USER": os.environ.get("TIDB_USER", conexion.get("USER", "")),
-        "PASSWORD": os.environ.get("TIDB_PASSWORD", conexion.get("PASSWORD", "xxxx")),
-        "HOST": os.environ.get("TIDB_HOST", conexion.get("HOST", "")),
-        "PORT": "4000",
-        "OPTIONS": MYSQL_OPTIONS,
+# La entrega local usa SQLite. El despliegue necesita almacenamiento persistente.
+if not EN_VERCEL and os.environ.get("USE_TIDB") != "1":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": os.environ.get("RCKT_SQLITE_PATH") or BASE_DIR / "db.sqlite3",
+        }
     }
-}
+else:
+    import pymysql
 
+    pymysql.install_as_MySQLdb()
+    conexion_local = BASE_DIR / "config" / "conexion.local.json"
+    conexion = {}
+    if not PRODUCTION and conexion_local.exists():
+        conexion = json.loads(conexion_local.read_text())
 
+    def opcion_tidb(nombre, campo, defecto=""):
+        valor = os.environ.get(nombre, conexion.get(campo, defecto))
+        if not valor:
+            raise ImproperlyConfigured(f"Falta configurar {nombre}.")
+        return valor
 
+    DATABASES = {
+        "default": {
+            "ENGINE": "django_tidb",
+            "NAME": opcion_tidb("TIDB_DATABASE", "NAME"),
+            "USER": opcion_tidb("TIDB_USER", "USER"),
+            "PASSWORD": opcion_tidb("TIDB_PASSWORD", "PASSWORD"),
+            "HOST": opcion_tidb("TIDB_HOST", "HOST"),
+            "PORT": opcion_tidb("TIDB_PORT", "PORT", "4000"),
+            "OPTIONS": {
+                "connect_timeout": 8,
+                "ssl": ssl.create_default_context(
+                    cafile="/etc/ssl/cert.pem" if Path("/etc/ssl/cert.pem").exists() else None
+                ),
+            },
+        }
+    }
 
 
 # Password validation
@@ -177,7 +198,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Default primary key field type
@@ -197,6 +218,3 @@ REST_FRAMEWORK = {
         "rest_framework.authentication.SessionAuthentication",
     ],
 }
-# Uso una base separada para las pruebas; la conexión normal sigue siendo TiDB Cloud.
-if os.environ.get("RCKT_SQLITE_PATH"):
-    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": os.environ["RCKT_SQLITE_PATH"]}}

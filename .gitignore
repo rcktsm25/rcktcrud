@@ -16,3 +16,4 @@ output/
 
 config/secret.local.key
 staticfiles/
+.vercel/

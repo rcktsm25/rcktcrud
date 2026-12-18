@@ -31,11 +31,11 @@ class DatoAPITests(TestCase):
         self.detalle = f"/api/datos/{self.dato.pk}/"
 
     def test_lectura_publica_html_y_json(self):
-        self.assertContains(self.client.get("/registros/"), "Dato 1")
+        self.assertContains(self.client.get("/"), "Dato 1")
         response = self.client.get("/api/datos/?format=json")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), [
-            {"id": self.dato.pk, "nombre": "Dato 1", "valor": 10}
+            {"id": self.dato.pk, "nombre": "Dato 1", "valor": 10, "activo": True}
         ])
         self.assertEqual(self.client.get(self.detalle).status_code, 200)
         self.assertEqual(self.client.get("/api/datos/999999/").status_code, 404)
@@ -55,14 +55,19 @@ class DatoAPITests(TestCase):
 
     def test_crud_con_sesion_y_validacion(self):
         self.assertTrue(self.client.login(username="alumno", password="PruebaClase7!2026"))
-        response = self.client.post("/api/datos/", {"nombre": "Dato 3", "valor": 30}, format="json")
+        response = self.client.post("/api/datos/", {"nombre": "Dato 3", "valor": 30, "activo": False}, format="json")
         self.assertEqual(response.status_code, 201)
+        self.assertFalse(response.json()["activo"])
         url = f"/api/datos/{response.json()['id']}/"
-        self.assertContains(self.client.get("/registros/"), "Dato 3")
+        self.assertContains(self.client.get("/"), "Dato 3")
         self.assertEqual(self.client.post("/api/datos/", {"valor": 30}, format="json").status_code, 400)
         response = self.client.put(url, {"nombre": "Dato 3", "valor": 35}, format="json")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["valor"], 35)
+        response = self.client.patch(url, {"activo": True}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["activo"])
+        self.assertTrue(Dato.objects.get(pk=response.json()["id"]).activo)
         self.assertEqual(self.client.delete(url).status_code, 204)
         self.assertEqual(self.client.get(url).status_code, 404)
 
@@ -71,7 +76,15 @@ class DatoAPITests(TestCase):
         client.force_login(self.usuario)
         data = {"nombre": "Dato CSRF", "valor": 40}
         self.assertEqual(client.post("/api/datos/", data, format="json").status_code, 403)
-        client.get("/registros/")
+        client.get("/")
         response = client.post("/api/datos/", data, format="json",
                                HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value)
         self.assertEqual(response.status_code, 201)
+
+    def test_login_y_logout_retiran_acceso_de_escritura(self):
+        response = self.client.post("/login/", {"username": "alumno", "password": "PruebaClase7!2026"})
+        self.assertEqual(response.status_code, 302)
+        self.assertContains(self.client.get("/api/datos/", HTTP_ACCEPT="text/html"), "Crear registro · POST")
+        self.assertEqual(self.client.post("/logout/").status_code, 302)
+        self.assertNotContains(self.client.get("/api/datos/", HTTP_ACCEPT="text/html"), "Crear registro · POST")
+        self.assertEqual(self.client.post("/api/datos/", {"nombre": "Bloqueado", "valor": 1}, format="json").status_code, 403)
